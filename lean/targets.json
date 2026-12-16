@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-013532-DB04-CountableGraphFamilyWithoutPairwiseCommonFourChromaticSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9",
+      "source": {
+        "revision": "b0f0255741f818aab3b216178ec4227bb2ed5338",
+        "path": "README.md",
+        "sha256": "e86837431020e60c798e6901ef32165217d1306a744547c3ec85bc99f2ca86d3",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 224, Problem 4, third sentence",
+        "prior_credit": "Paul Erdős posed the countably infinite pairwise question. Erdős and Hajnal’s large odd girth constructions give examples for the version that asks for absence of a single subgraph common to the whole family."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a countably infinite family $(G_n)_{n\\in\\mathbb{N}}$ of simple graphs such that $\\chi(G_n)=\\aleph_1$ for every $n$, and for every pair of distinct indices $i,j\\in\\mathbb{N}$ there is no graph $H$ with $\\chi(H)=4$ that is isomorphic to a subgraph of both $G_i$ and $G_j$?",
+          "title": "Erdős’s question on countably many graphs with no common four-chromatic subgraph in any pair",
+          "value": "The statement asks whether uncountable chromatic number permits a countably infinite family in which every pair avoids sharing a subgraph of chromatic number four."
+        },
+        "zh": {
+          "statement": "是否存在可数无穷的简单图族 $(G_n)_{n\\in\\mathbb{N}}$，使得每个 $G_n$ 的色数均为 $\\aleph_1$，且对任意两个不同的下标 $i,j\\in\\mathbb{N}$，都不存在色数恰为 $4$ 的图 $H$ 同时同构于 $G_i$ 和 $G_j$ 的某个子图？",
+          "title": "Erdős 关于可数无穷图族中任意两图均无公共四色数子图的问题",
+          "value": "该命题刻画色数为第一不可数基数的图能否组成一个可数无穷族，使其中每一对图都没有公共的四色数子图。"
+        }
+      }
+    }
+  }
 }
