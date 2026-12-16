@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任一成员都不可三着色。有限着色紧致性给出有限不可三着色子图，取最小不可三着色顶点子集并给删去的一点第四种颜色，即得到四色数子图。沿同构运输该图会使同构的两个成员共享它，从而排除重复。",
+      "clause": "countable-family",
+      "conclusion": "同一索引函数须同时产生全部成员及全部不同下标对的条件。一对没有公共四色数子图的图只给出二元实例，扩充为自然数索引族还须为新增成员满足与已有成员的逐对约束。",
+      "definitions": "依赖函数 G 的值是各自顶点类型上的无向、无自环的简单图。若采用同一环境顶点集的表述，可把各顶点类型嵌到它们的不交并，再在各自副本上保留原有边。",
+      "dependencies": "数目对应使用 ω 的自然数枚举。顶点类型由 V 单独绑定，SimpleGraph 提供无向性与无自环条件。族按同构互异这一推论还依赖后续两条子句。",
+      "hypotheses": "V n 的顶点数可随 n 变化。每个成员都另受同一个 ℵ₁ 色数条件约束，而下标集 ℕ 只计数图的个数。",
+      "nonvacuity": "作为下标集，ℕ 总有不同的 0 与 1，因此任意成功图族至少接受一项真实的跨成员检查。取常值族可以满足成员色数，却会在这两个下标处共享一个四色数副本。",
+      "quantifiers": "最外层一次选定整个自然数索引图族，再对已选成员断言统一条件。n < ω 遍历所有自然数，因而图族的下标既有零也没有末项。",
+      "scope_and_credit": "Erdős 在 Er87 第 224 页第三句同时写下 ℵ₀ graphs 和 n < ω，从而指定可数无穷的索引族。紧接着的有限族问题另行量化有限成员集合。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "以 ℕ 为顶点集的完全图满足 ℵ₁ 颜色的上界，却可用 ℕ 正常着色。基数为 ℵ₂ 的完全图满足不可用 ℕ 着色，却无法注入 ℵ₁ 个颜色。这两个例子分别检验上下界。",
+      "clause": "exact-chromatic-cardinal",
+      "conclusion": "上界和下界合起来恰给 χ(Gₙ)=ℵ₁。反向若最小颜色集基数为 ℵ₁，沿颜色集与 (ℵ₁).out 的双射重着色即可满足存在条件，而 ℕ 着色会违反最小性。",
+      "definitions": "Coloring α 是到颜色类型 α 的完全图的同态，相邻顶点因而必须取不同值。Cardinal.mk_out 给出 (ℵ₁).out 的基数恰为 ℵ₁，故此颜色类型提供精确的上界。",
+      "dependencies": "Lean 的 ENat 色数把所有无有限着色的图都记为 ∞。本子句通过 Colorings 的实际存在性区分 ℵ₀ 和 ℵ₁，并用 ℵ₁ 是 ℵ₀ 的后继排除两者之间的颜色基数。",
+      "hypotheses": "对任意基数不超过 ℵ₀ 的正常着色，将其颜色集单射进 ℕ 即可重着色。因此不存在自然数着色排除了所有有限或可数色数，并给出 ℵ₁ 的下界。",
+      "nonvacuity": "以 ℵ₁ 大小的集合为顶点集的完全图有恒等着色，任何正常着色也必须是顶点集到颜色集的单射，因此它满足两条成员约束。宿主顶点集大小可因添加孤立点而增加，色数仍为 ℵ₁。",
+      "quantifiers": "∀ n 的作用域同时包含允许 ℵ₁ 种颜色和排除自然数颜色这两个条件。每个成员可自行选取颜色函数，两个条件均约束该成员。",
+      "scope_and_credit": "Er87 第 4 问第三句把 chromatic number ℵ₁ 施加给每个 Gₙ。Reiher 第 3.21 问用任意不可数色数作两图输入，原刊这一句给出具体的第一不可数基数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "对角线若被纳入，任一成员自身就产生共享四色数见证。交换 i、j 只调换两个独立的包含条件。不同下标允许顶点集互不相交，例如位于两个互不相交顶点集上的 K₄ 仍可有共同的同构副本。",
+      "clause": "pairwise-common-four",
+      "conclusion": "固定任意不同下标后，两张图共享的每个候选 H 都不可能恰有四色数。否定整个存在命题则要求对每个合格图族找出至少一对下标及一个同时嵌入双方的四色数图。",
+      "definitions": "IsContained H G 由 H 到 G 的一个保持边的顶点单射见证。沿该单射传输 H 的边得到 G 的普通子图，像中额外存在的宿主边可以舍去。有限色数等式 4 等价于可用四色且不可用三色。",
+      "dependencies": "Mathlib 的 IsContained 可合成，故有限四色数子图嵌入 H 后可继续嵌入两个宿主。任一 ℵ₀ 色数的公共图也不可三着色，同样可经紧致性和取最小子图得到有限四色数见证。",
+      "hypotheses": "逐对条件和各成员恰为 ℵ₁ 的条件共同作用于同一个已选图族。W 可以是无穷类型。若这样的 H 存在，紧致性使 H 含一个不可三着色的有限子图，它继承 H 的四色着色。",
+      "nonvacuity": "取色数 ℵ₁ 且最短奇圈长度趋于无穷的广义 Specker 图 Gₙ。各尾段的不交并 Tₙ 仍有色数 ℵ₁，任意有限多个尾段共有某个 Gₘ，因而共有四色数子图。任给一个四色数 H，其有限奇圈在足够靠后的尾段中已经消失，所以全族没有共同 H。由此可见逐对条件排除了全族条件允许的实例。",
+      "quantifiers": "先任取 i、j 并要求 i≠j，再否定同一个 W、H 同时满足色数等式和两份包含关系的存在。H 的选择作用域在下标对之内，两份复制映射可独立选取。",
+      "scope_and_credit": "Erdős 的 no two of them 覆盖全部不同下标对。他的两图四色数正命题若成立会否定本存在命题。有限族邻题问一个 H 是否同时嵌入全族，三张以上的全族共同见证失败本身无法指定一对失败成员。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fd8933befe316089d8d982edca9997b89e049e5164a1606a0f562df9ab4c4bc0",
+  "repository": "lean4human/L4H-20261216-013532-DB04-CountableGraphFamilyWithoutPairwiseCommonFourChromaticSubgraphs",
+  "reviewer_operation": "site-review-p6EP_oeIXv5l-RDoG4AC7XlIiXv8WeeFt1ttzkB0rKw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印刷第 224 页第 4 问第三句同时给出 ℵ₀ 个图及下标 n < ω、每个 Gₙ 的色数为 ℵ₁，以及 no two of them have a common 4-chromatic subgraph。双语正文与目标保留这三部分。把原句提出的可能性表成存在命题后，其正反分别对应构造所求图族和证明每个候选族必有一对拥有共同见证。各成员可任取顶点集，副本可各选映射，公共见证使用同一个图。",
+  "source_digest": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9",
+  "target_id": "proposition"
+}
