@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "a countably infinite family $(G_n)_{n\\in\\mathbb{N}}$ of simple graphs",
+      "id": "countable-family",
+      "lean_fragment": "∃ (V : ℕ → Type u) (G : ∀ n : ℕ, SimpleGraph (V n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\chi(G_n)=\\aleph_1$ for every $n$",
+      "id": "exact-chromatic-cardinal",
+      "lean_fragment": "(∀ n : ℕ,\n      Nonempty ((G n).Coloring ((ℵ_ 1 : Cardinal.{u}).out)) ∧\n        ¬ Nonempty ((G n).Coloring ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of distinct indices $i,j\\in\\mathbb{N}$ there is no graph $H$ with $\\chi(H)=4$ that is isomorphic to a subgraph of both $G_i$ and $G_j$",
+      "id": "pairwise-common-four",
+      "lean_fragment": "(∀ i j : ℕ, i ≠ j →\n      ¬ ∃ (W : Type u) (H : SimpleGraph W),\n        H.chromaticNumber = 4 ∧\n          SimpleGraph.IsContained H (G i) ∧ SimpleGraph.IsContained H (G j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15a69011cad9aaf200f3158e50c3fd4dbf014a92",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the existence question by giving each member its own vertex type and requiring the two members of every distinct pair to have no common four-chromatic subgraph.",
+      "credit": "Paul Erdős raised this possibility in the third sentence of Problem 4 on printed page 224 of his 1987 paper Some problems on finite and infinite graphs.",
+      "motivation": "Can we choose countably infinitely many graphs, each of chromatic number equal to the first uncountable cardinal, so that every pair avoids sharing a four-chromatic subgraph?",
+      "statement": "Does there exist a countably infinite family $(G_n)_{n\\in\\mathbb{N}}$ of simple graphs such that $\\chi(G_n)=\\aleph_1$ for every $n$, and for every pair of distinct indices $i,j\\in\\mathbb{N}$ there is no graph $H$ with $\\chi(H)=4$ that is isomorphic to a subgraph of both $G_i$ and $G_j$?",
+      "title": "Erdős’s question on countably many graphs with no common four-chromatic subgraph in any pair"
+    },
+    "zh": {
+      "contribution": "Lean 目标把这个存在性问题写成一个命题，允许各成员使用各自的顶点类型，并对每一对不同下标排除同一个四色数子图的两个副本。",
+      "credit": "Paul Erdős 在 1987 年论文《Some problems on finite and infinite graphs》印刷第 224 页第 4 问第三句提出了这个可能性。",
+      "motivation": "能否选出可数无穷多个色数均为第一不可数基数的图，使其中任意两图都没有公共的四色数子图？",
+      "statement": "是否存在可数无穷的简单图族 $(G_n)_{n\\in\\mathbb{N}}$，使得每个 $G_n$ 的色数均为 $\\aleph_1$，且对任意两个不同的下标 $i,j\\in\\mathbb{N}$，都不存在色数恰为 $4$ 的图 $H$ 同时同构于 $G_i$ 和 $G_j$ 的某个子图？",
+      "title": "Erdős 关于可数无穷图族中任意两图均无公共四色数子图的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-013532-DB04-CountableGraphFamilyWithoutPairwiseCommonFourChromaticSubgraphs",
+  "review_scope": {
+    "boundary_cases": "若同一图与自己组成一对，有限着色紧致性给出它与自身共享四色数子图，故不同下标条件不可省。对两个不同下标，若成员同构，则同一个有限四色数子图可经同构复制，违反目标条件。",
+    "correspondence": {
+      "conclusion": "该命题询问满足逐对约束的可数无穷族是否存在。它的否定是每个满足色数条件的自然数索引族中都有一对不同下标共享某个四色数图。",
+      "correspondence": "原文用 n < ω 指定图族，双语稿用自然数索引，Lean 将自然数索引的依赖图族放在最外层存在量词下。原文的 no two of them 在双语题面与 Lean 中都对应逐对排除共用见证。",
+      "definitions": "色数是正常顶点着色所需颜色集的最小基数。普通子图的同构副本由保持边的顶点单射给出。两个宿主中的副本可由各自的单射给出。",
+      "hypotheses": "所选族的每个成员都是无向简单图，色数恰为 ℵ₁。成员可各用自己的顶点集，原句没有指定顶点基数上限。",
+      "reviewer": "site-review-p6EP_oeIXv5l-RDoG4AC7XlIiXv8WeeFt1ttzkB0rKw",
+      "scope": "评审覆盖 Er87 印刷第 224 页第 4 问第三句。第 4 问还分别提出两图、有限族与大围长问题，可数族的这句有独立的存在量词和逐对条件。",
+      "source_statement": "On the other hand we can not at present exclude the possibility that there are ℵ₀ graphs Gₙ, n < ω such that Gₙ has chromatic number ℵ₁ and no two of them have a common 4-chromatic subgraph."
+    },
+    "dependencies": "基数解释用 Cardinal.mk_out 和 ℵ₁ 是 ℵ₀ 的后继基数。图的解释用 Mathlib 的 Coloring、IsContained 及 chromaticNumber 的有限色数刻画。有限见证规约用 de Bruijn–Erdős 着色紧致性。",
+    "domains": "下标取全部自然数，V n 及见证顶点类型 W 取同一 Lean 宇宙中的类型。宿主允许无穷顶点集。任意四色数见证有有限四色数子图，因此有限类型已足以检测是否有公共见证。",
+    "nonvacuity": "完全图取基数为 ℵ₁ 的顶点集即可满足成员的两条着色约束，但重复该图会产生共享 K₄ 的不同下标。成员色数条件可以单独实现，逐对限制确实另外约束这些成员的组合。",
+    "preparer": "site-publication-15a69011cad9aaf200f3158e50c3fd4dbf014a92",
+    "reviewer": "site-review-p6EP_oeIXv5l-RDoG4AC7XlIiXv8WeeFt1ttzkB0rKw",
+    "source_sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9",
+    "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 224, Problem 4, third sentence",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the countably infinite pairwise question. Erdős and Hajnal’s large odd girth constructions give examples for the version that asks for absence of a single subgraph common to the whole family.",
+    "revision": "15a69011cad9aaf200f3158e50c3fd4dbf014a92",
+    "sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9"
+  },
+  "source_digest": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9",
+  "sources": {
+    "README.md": {
+      "sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Cardinal\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∃ (V : ℕ → Type u) (G : ∀ n : ℕ, SimpleGraph (V n)),\n    (∀ n : ℕ,\n      Nonempty ((G n).Coloring ((ℵ_ 1 : Cardinal.{u}).out)) ∧\n        ¬ Nonempty ((G n).Coloring ℕ)) ∧\n    (∀ i j : ℕ, i ≠ j →\n      ¬ ∃ (W : Type u) (H : SimpleGraph W),\n        H.chromaticNumber = 4 ∧\n          SimpleGraph.IsContained H (G i) ∧ SimpleGraph.IsContained H (G j))\n",
+    "state": "preparing",
+    "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9"
+  },
+  "target_id": "proposition"
+}

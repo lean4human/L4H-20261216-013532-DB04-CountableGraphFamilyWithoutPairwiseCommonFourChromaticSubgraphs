@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9",
-      "source": {
-        "revision": "15a69011cad9aaf200f3158e50c3fd4dbf014a92",
-        "path": "README.md",
-        "sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 224, Problem 4, third sentence",
-        "prior_credit": "Paul Erdős posed the countably infinite pairwise question. Erdős and Hajnal’s large odd girth constructions give examples for the version that asks for absence of a single subgraph common to the whole family."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a countably infinite family $(G_n)_{n\\in\\mathbb{N}}$ of simple graphs such that $\\chi(G_n)=\\aleph_1$ for every $n$, and for every pair of distinct indices $i,j\\in\\mathbb{N}$ there is no graph $H$ with $\\chi(H)=4$ that is isomorphic to a subgraph of both $G_i$ and $G_j$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于可数无穷图族中任意两图均无公共四色数子图的问题",
           "value": "该命题刻画色数为第一不可数基数的图能否组成一个可数无穷族，使其中每一对图都没有公共的四色数子图。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "若同一图与自己组成一对，有限着色紧致性给出它与自身共享四色数子图，故不同下标条件不可省。对两个不同下标，若成员同构，则同一个有限四色数子图可经同构复制，违反目标条件。",
+        "correspondence": {
+          "conclusion": "该命题询问满足逐对约束的可数无穷族是否存在。它的否定是每个满足色数条件的自然数索引族中都有一对不同下标共享某个四色数图。",
+          "correspondence": "原文用 n < ω 指定图族，双语稿用自然数索引，Lean 将自然数索引的依赖图族放在最外层存在量词下。原文的 no two of them 在双语题面与 Lean 中都对应逐对排除共用见证。",
+          "definitions": "色数是正常顶点着色所需颜色集的最小基数。普通子图的同构副本由保持边的顶点单射给出。两个宿主中的副本可由各自的单射给出。",
+          "hypotheses": "所选族的每个成员都是无向简单图，色数恰为 ℵ₁。成员可各用自己的顶点集，原句没有指定顶点基数上限。",
+          "reviewer": "site-review-p6EP_oeIXv5l-RDoG4AC7XlIiXv8WeeFt1ttzkB0rKw",
+          "scope": "评审覆盖 Er87 印刷第 224 页第 4 问第三句。第 4 问还分别提出两图、有限族与大围长问题，可数族的这句有独立的存在量词和逐对条件。",
+          "source_statement": "On the other hand we can not at present exclude the possibility that there are ℵ₀ graphs Gₙ, n < ω such that Gₙ has chromatic number ℵ₁ and no two of them have a common 4-chromatic subgraph."
+        },
+        "dependencies": "基数解释用 Cardinal.mk_out 和 ℵ₁ 是 ℵ₀ 的后继基数。图的解释用 Mathlib 的 Coloring、IsContained 及 chromaticNumber 的有限色数刻画。有限见证规约用 de Bruijn–Erdős 着色紧致性。",
+        "domains": "下标取全部自然数，V n 及见证顶点类型 W 取同一 Lean 宇宙中的类型。宿主允许无穷顶点集。任意四色数见证有有限四色数子图，因此有限类型已足以检测是否有公共见证。",
+        "evidence": {
+          "audit_sha256": "2de8fff448b16f4ad6cf92c179f14ee632c35a8ddcdf726e191b07fe653d7e28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fd8933befe316089d8d982edca9997b89e049e5164a1606a0f562df9ab4c4bc0"
+        },
+        "nonvacuity": "完全图取基数为 ℵ₁ 的顶点集即可满足成员的两条着色约束，但重复该图会产生共享 K₄ 的不同下标。成员色数条件可以单独实现，逐对限制确实另外约束这些成员的组合。",
+        "preparer": "site-publication-15a69011cad9aaf200f3158e50c3fd4dbf014a92",
+        "reviewer": "site-review-p6EP_oeIXv5l-RDoG4AC7XlIiXv8WeeFt1ttzkB0rKw",
+        "source_sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9",
+        "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 224, Problem 4, third sentence",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the countably infinite pairwise question. Erdős and Hajnal’s large odd girth constructions give examples for the version that asks for absence of a single subgraph common to the whole family.",
+        "revision": "15a69011cad9aaf200f3158e50c3fd4dbf014a92",
+        "sha256": "7dde4fb36ac27eae94fd229f96d2ec576935a829ee509621cb1a5298879e24e9"
+      },
+      "state": "ready",
+      "target_digest": "7c71be2d4617303c8079b7676aff969329c0b61ac52fdc502a3f5389b7c99bb9"
     }
   }
 }
